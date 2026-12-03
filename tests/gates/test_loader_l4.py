@@ -22,3 +22,7 @@ res["rank_slices_equal_world1"] = bool((np.concatenate([b0.tokens, b1.tokens]) =
 print(json.dumps(res, indent=1))
 ok = res["epoch0_served"] == res["epoch0_unique"] == S * L and res["epoch1_unique"] == S * L and res["epoch0_all_epoch_index_0"] and res["epoch1_all_epoch_index_1"] and res["epoch1_missing_rows"] <= R % S and res["rank_slices_equal_world1"]
 print("LOADER_L4_GATES_PASS" if ok else "LOADER_L4_GATES_FAIL")
+def test_gate():                       # pytest: one test that fails with the gate (was: no test function, "no tests ran" on PASS and FAIL alike)
+    assert ok, "LOADER_L4_GATES_FAIL"
+if __name__ == "__main__":
+    sys.exit(0 if ok else 1)           # script: exit 1 on FAIL (was: exit 0)

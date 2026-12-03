@@ -1,0 +1,11 @@
+$ PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. python3 -m pytest -q -p no:cacheprovider tests/gates/
+......                                                                   [100%]
+6 passed in 27.06s
+
+$ for f in test_loader test_loader_l4 test_p05_prefetch test_loader_edges test_loader_contract test_loader_rank_continuity; do PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. python3 tests/gates/$f.py | tail -n 1; done
+LOADER_GATES_PASS
+LOADER_L4_GATES_PASS
+P05_GATES_PASS
+LOADER_EDGES_GATES_PASS
+LOADER_CONTRACT_GATES_PASS
+LOADER_RANK_CONTINUITY_GATES_PASS

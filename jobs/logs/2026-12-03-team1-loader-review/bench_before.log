@@ -1,0 +1,69 @@
+{
+ "shape": {
+  "B": 256,
+  "T": 4096,
+  "extra": 4,
+  "groups": 6,
+  "shards": 24,
+  "tokens_per_shard": 2000000,
+  "world_for_rank_timing": 8,
+  "skip_frac": 0.01
+ },
+ "versions": {
+  "python": "3.12.10",
+  "numpy": "2.4.3"
+ },
+ "setup_write_shards_s": 0.29,
+ "construct_s": 0.022,
+ "first_batch_s": 0.092,
+ "batch_dtypes": {
+  "tokens": "int64",
+  "doc_ids": "int32",
+  "mask": "bool",
+  "prev_slot": "int32"
+ },
+ "get_batch_world1": {
+  "mean_ms": 83.11,
+  "median_ms": 82.74,
+  "max_ms": 87.46,
+  "tokens_per_s": 12629045
+ },
+ "get_batch_rank0_of_8": {
+  "mean_ms": 11.13,
+  "median_ms": 11.13,
+  "max_ms": 12.57
+ },
+ "walk_share_state_0_to_3000_s": 0.199,
+ "next_batch_id_sync": {
+  "mean_ms": 98.35,
+  "max_ms": 148.69
+ },
+ "state_dict_ms": 45.2,
+ "next_batch_id_rank0_of_8_with_prefetch": {
+  "mean_ms": 88.88,
+  "max_ms": 92.53
+ },
+ "check_repeats_walk_100k_s": 1.5,
+ "total_wall_s": 17.38
+}
+---- cProfile of get_batch, world 1, 50 batches, top 12 by own time
+         1041601 function calls in 4.616 seconds
+   Ordered by: internal time
+   List reduced from 97 to 12 due to restriction <12>
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+    25487    3.253    0.000    3.253    0.000 {method 'searchsorted' of 'numpy.ndarray' objects}
+    12800    0.370    0.000    0.540    0.000 _arraysetops_impl.py:806(_isin)
+    12800    0.211    0.000    4.267    0.000 loader.py:283(_build_row)
+    51200    0.129    0.000    0.129    0.000 {built-in method numpy.asarray}
+      150    0.112    0.001    0.115    0.001 shape_base.py:378(stack)
+       50    0.066    0.001    4.557    0.091 loader.py:301(_get_batch)
+       50    0.058    0.001    4.616    0.092 loader.py:297(get_batch)
+    12800    0.038    0.000    0.046    0.000 numeric.py:97(zeros_like)
+    25600    0.037    0.000    0.037    0.000 {method 'reduce' of 'numpy.ufunc' objects}
+    12800    0.023    0.000    0.031    0.000 numeric.py:170(ones)
+    25600    0.023    0.000    0.064    0.000 fromnumeric.py:66(_wrapreduction)
+    12800    0.022    0.000    0.569    0.000 _arraysetops_impl.py:958(isin)
+BENCH_LOADER_DONE
+real 17.56
+user 13.66
+sys 0.66

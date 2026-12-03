@@ -41,3 +41,7 @@ if hasattr(b, "stop_prefetch"): b.stop_prefetch()
 same = all(a.next().hash == b.next().hash for _ in range(10))
 res["d_same_batches"] = same; ok &= same
 print(res); print("P05_GATES_PASS" if ok else "P05_GATES_FAIL")
+def test_gate():                       # pytest: one test that fails with the gate (was: no test function, "no tests ran" on PASS and FAIL alike)
+    assert ok, "P05_GATES_FAIL"
+if __name__ == "__main__":
+    sys.exit(0 if ok else 1)           # script: exit 1 on FAIL (was: exit 0)

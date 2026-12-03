@@ -1,0 +1,72 @@
+{
+ "shape": {
+  "B": 256,
+  "T": 4096,
+  "extra": 4,
+  "groups": 6,
+  "shards": 24,
+  "tokens_per_shard": 2000000,
+  "world_for_rank_timing": 8,
+  "skip_frac": 0.01
+ },
+ "versions": {
+  "python": "3.12.10",
+  "numpy": "2.4.3"
+ },
+ "pack_time_hashes": true,
+ "setup_write_shards_s": 0.51,
+ "construct_s": 0.03,
+ "manifest_warnings": [],
+ "first_batch_s": 0.012,
+ "batch_dtypes": {
+  "tokens": "int64",
+  "doc_ids": "int32",
+  "mask": "bool",
+  "prev_slot": "int32"
+ },
+ "get_batch_world1": {
+  "mean_ms": 9.9,
+  "median_ms": 8.89,
+  "max_ms": 18.36,
+  "tokens_per_s": 106020202
+ },
+ "get_batch_rank0_of_8": {
+  "mean_ms": 2.07,
+  "median_ms": 2.03,
+  "max_ms": 3.34
+ },
+ "walk_share_state_0_to_3000_s": 0.055,
+ "next_batch_id_sync": {
+  "mean_ms": 1.26,
+  "max_ms": 1.54
+ },
+ "state_dict_ms": 47.2,
+ "next_batch_id_rank0_of_8_with_prefetch": {
+  "mean_ms": 3.7,
+  "max_ms": 4.45
+ },
+ "verify_shards_s": 0.164,
+ "check_repeats_walk_100k_s": 1.48,
+ "total_wall_s": 6.8
+}
+---- cProfile of get_batch, world 1, 50 batches, top 12 by own time
+         700437 function calls in 0.634 seconds
+   Ordered by: internal time
+   List reduced from 90 to 12 due to restriction <12>
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+    12800    0.189    0.000    0.499    0.000 loader.py:360(_fill_row)
+    12806    0.175    0.000    0.175    0.000 {method 'cumsum' of 'numpy.ndarray' objects}
+    63887    0.045    0.000    0.045    0.000 {method 'searchsorted' of 'numpy.ndarray' objects}
+       50    0.028    0.001    0.121    0.002 loader.py:400(_describe)
+    76693    0.026    0.000    0.254    0.000 fromnumeric.py:48(_wrapfunc)
+    63887    0.021    0.000    0.094    0.000 fromnumeric.py:1421(searchsorted)
+    25475    0.020    0.000    0.036    0.000 loader.py:346(locate)
+    12800    0.012    0.000    0.015    0.000 memmap.py:312(__array_finalize__)
+       50    0.012    0.000    0.634    0.013 loader.py:430(_get_batch)
+    12687    0.011    0.000    0.033    0.000 loader.py:74(is_doc_start)
+    12800    0.010    0.000    0.025    0.000 memmap.py:359(__getitem__)
+      430    0.009    0.000    0.015    0.000 _arraysetops_impl.py:806(_isin)
+BENCH_LOADER_DONE
+real 7.05
+user 3.37
+sys 0.31

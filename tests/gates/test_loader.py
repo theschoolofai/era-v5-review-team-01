@@ -101,3 +101,7 @@ print(json.dumps(res, indent=1))
 ok = (res["share_worst_group_dev_rows"] <= 1.0 and res["share_worst_indic_dev_rows"] <= 1.0 and res["determinism_two_runs_equal"] and res["resume_7_save_13_equal"] and res["resume_rejects_other_manifest"]
       and res["world_size_2_4_same_global_batch"] and res["continuity_ok"] and res["skip_sentinel_visible"] == 0 and res["skip_masked_tokens"] > 0 and res["repeat_cap_stops"] and res["check_repeats_ok_small_plan"] and res["doc_ids_start_0_monotone"] and res["doc_ids_equal_shard_index_bad_rows"] == 0 and res["resume_o1_same_hash"] and res["resume_o1_next_batches_equal"] and res["random_access_backwards_ok"] and res["resume_with_state_seconds"] < 1.0)
 print("LOADER_GATES_PASS" if ok else "LOADER_GATES_FAIL")
+def test_gate():                       # pytest: one test that fails with the gate (was: no test function, "no tests ran" on PASS and FAIL alike)
+    assert ok, "LOADER_GATES_FAIL"
+if __name__ == "__main__":
+    sys.exit(0 if ok else 1)           # script: exit 1 on FAIL (was: exit 0)
