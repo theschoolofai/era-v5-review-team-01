@@ -158,40 +158,52 @@ class V5Loader:
             bw[self._bucket(g)] = bw.get(self._bucket(g), 0) + self.w[g]
         return {"i": 0, "bacc": dict.fromkeys(bw, 0), "gacc": dict.fromkeys(self.groups, 0), "cum": dict.fromkeys(self.groups, 0)}
 
+    def _share_plan(self) -> list:
+        """The part of the share schedule that does not depend on the carry state, built once: per bucket (in the order _step walks them) its fixed-point weight sum,
+        base rows, remainder, and for its groups the base rows and the groups with a remainder. Team 1 review S6: _step rebuilt all of this on every step of the walk
+        (about 150 _bucket() calls per step at 38 groups), and the walk is what a cold seek, state_dict() and the first batch after check_repeats pay per batch."""
+        plan = getattr(self, "_plan", None)
+        if plan is None:
+            bw = {}
+            for g in self.groups:
+                bw[self._bucket(g)] = bw.get(self._bucket(g), 0) + self.w[g]
+            plan = []
+            for b, v in bw.items():
+                kids = [g for g in self.groups if self._bucket(g) == b]
+                kbase = {g: (self.B * self.w[g]) // W for g in kids}
+                kids_rem = [(g, (self.B * self.w[g]) % W) for g in kids]
+                plan.append((b, (self.B * v) // W, (self.B * v) % W, kbase, kids_rem, [g for g, r in kids_rem if r], sum(kbase.values())))
+            self._plan = plan
+        return plan
+
     def _step(self, st: dict) -> dict:
         """Advance the state by one batch; returns that batch's counts."""
-        bw = {}
-        for g in self.groups:
-            bw[self._bucket(g)] = bw.get(self._bucket(g), 0) + self.w[g]
-        Bw = lambda x: self.B * x
-        brow = {b: Bw(v) // W for b, v in bw.items()}
+        plan = self._share_plan()
+        bacc, gacc = st["bacc"], st["gacc"]
+        brow = {}
         cand = []
-        for b, v in bw.items():
-            r = Bw(v) % W
-            st["bacc"][b] += r
+        for b, base_rows, r, *_ in plan:
+            brow[b] = base_rows
+            bacc[b] += r
             if r:
                 cand.append(b)
         D = self.B - sum(brow.values())
-        for b in sorted(cand, key=lambda x: (-st["bacc"][x], x))[:D]:
-            brow[b] += 1; st["bacc"][b] -= W
+        for b in sorted(cand, key=lambda x: (-bacc[x], x))[:D]:
+            brow[b] += 1; bacc[b] -= W
         c = {}
-        for b, t in brow.items():
-            kids = [g for g in self.groups if self._bucket(g) == b]
-            base = {g: Bw(self.w[g]) // W for g in kids}
-            kc = []
-            for g in kids:
-                r = Bw(self.w[g]) % W
-                st["gacc"][g] += r
-                if r:
-                    kc.append(g)
-            need = t - sum(base.values())
-            assert 0 <= need <= len(kc), (b, t, need)
-            for g in sorted(kc, key=lambda x: (-st["gacc"][x], x))[:need]:
-                base[g] += 1; st["gacc"][g] -= W
+        for b, _, _, kbase, kids_rem, kc, base_sum in plan:
+            base = dict(kbase)
+            for g, r in kids_rem:
+                gacc[g] += r
+            need = brow[b] - base_sum
+            assert 0 <= need <= len(kc), (b, brow[b], need)
+            for g in sorted(kc, key=lambda x: (-gacc[x], x))[:need]:
+                base[g] += 1; gacc[g] -= W
             c.update(base)
         assert sum(c.values()) == self.B
+        cum = st["cum"]
         for g in self.groups:
-            st["cum"][g] += c[g]
+            cum[g] += c[g]
         st["i"] += 1
         return c
 
@@ -410,7 +422,8 @@ class V5Loader:
                 if time.time() - t0 > limit:
                     raise LoaderPrefetchError(f"no batch for position {n} in {limit:.0f} s (V5_LOADER_TIMEOUT_S)")
         if m == "error":
-            self._pf = None                                  # the worker has returned; a later next() starts a fresh one
+            self._pf = None                                  # the worker has returned
+            self._pf_start(n)                                # Team 1 review S8: a fresh worker at the same position, as the comment promised (it was left None: every later next() ran synchronously)
             raise LoaderPrefetchError(f"loader prefetch worker failed at position {n}: {type(b).__name__}: {b}") from b
         assert m == n, (m, n)
         self._pf["next"] = n + 1
