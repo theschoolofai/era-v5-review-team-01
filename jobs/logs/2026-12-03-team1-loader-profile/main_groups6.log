@@ -1,0 +1,338 @@
+{
+ "workload": {
+  "B": 256,
+  "T": 4096,
+  "extra": 4,
+  "groups": 6,
+  "shards": 24,
+  "tokens_per_shard": 2000000,
+  "skip_frac": 0.01,
+  "world_for_rank_runs": 8,
+  "seq_batches": 200
+ },
+ "versions": {
+  "python": "3.12.7",
+  "numpy": "2.4.3"
+ },
+ "hardware": "one laptop CPU, 2 cores / 4 threads, no GPU",
+ "write_shards_s": 0.7,
+ "sequential": {
+  "setup": {
+   "read_manifest_s": 0.752,
+   "construct_s": 0.003
+  },
+  "first_batch_s": 0.198,
+  "batch": {
+   "tokens": [
+    [
+     256,
+     4100
+    ],
+    "int64"
+   ],
+   "doc_ids": [
+    [
+     256,
+     4100
+    ],
+    "int32"
+   ],
+   "mask": [
+    [
+     256,
+     4100
+    ],
+    "bool"
+   ],
+   "prev_slot": [
+    [
+     256
+    ],
+    "int32"
+   ]
+  },
+  "index_bytes_in_ram": 240160,
+  "documents": 30020,
+  "world1_sync": {
+   "mean_ms": 207.41,
+   "median_ms": 163.54,
+   "p95_ms": 349.15,
+   "max_ms": 2401.05,
+   "tokens_per_s": 6418182
+  },
+  "rank0_of_8_sync": {
+   "mean_ms": 37.12,
+   "median_ms": 32.67,
+   "p95_ms": 75.56,
+   "max_ms": 96.33,
+   "tokens_per_s": 4015787
+  },
+  "rank0_of_8_prefetch": {
+   "mean_ms": 28.3,
+   "median_ms": 23.86,
+   "p95_ms": 52.17,
+   "max_ms": 247.36,
+   "batches_per_s": 35.3
+  },
+  "cprofile_world1_total_s": 9.527,
+  "cprofile_top_own": [
+   {
+    "function": "~:0(<method 'searchsorted' of 'numpy.ndarray' objects>)",
+    "calls": 25485,
+    "own_s": 3.121,
+    "cum_s": 3.121
+   },
+   {
+    "function": "_arraysetops_impl.py:806(_isin)",
+    "calls": 12800,
+    "own_s": 1.564,
+    "cum_s": 2.52
+   },
+   {
+    "function": "loader.py:283(_build_row)",
+    "calls": 12800,
+    "own_s": 1.208,
+    "cum_s": 7.943
+   },
+   {
+    "function": "shape_base.py:378(stack)",
+    "calls": 150,
+    "own_s": 0.688,
+    "cum_s": 0.698
+   },
+   {
+    "function": "~:0(<method 'reduce' of 'numpy.ufunc' objects>)",
+    "calls": 25600,
+    "own_s": 0.257,
+    "cum_s": 0.257
+   },
+   {
+    "function": "loader.py:301(_get_batch)",
+    "calls": 50,
+    "own_s": 0.223,
+    "cum_s": 9.295
+   },
+   {
+    "function": "~:0(<built-in method numpy.asarray>)",
+    "calls": 51200,
+    "own_s": 0.212,
+    "cum_s": 0.212
+   },
+   {
+    "function": "numeric.py:97(zeros_like)",
+    "calls": 12800,
+    "own_s": 0.132,
+    "cum_s": 0.167
+   },
+   {
+    "function": "~:0(<method 'astype' of 'numpy.ndarray' objects>)",
+    "calls": 12800,
+    "own_s": 0.126,
+    "cum_s": 0.126
+   },
+   {
+    "function": "profile_loader.py:75(run_next)",
+    "calls": 1,
+    "own_s": 0.124,
+    "cum_s": 9.527
+   }
+  ],
+  "cprofile_loader_cum": [
+   {
+    "function": "loader.py:301(_get_batch)",
+    "calls": 50,
+    "own_s": 0.223,
+    "cum_s": 9.295
+   },
+   {
+    "function": "loader.py:283(_build_row)",
+    "calls": 12800,
+    "own_s": 1.208,
+    "cum_s": 7.943
+   },
+   {
+    "function": "fromnumeric.py:1421(searchsorted)",
+    "calls": 25485,
+    "own_s": 0.058,
+    "cum_s": 3.266
+   },
+   {
+    "function": "~:0(<method 'searchsorted' of 'numpy.ndarray' objects>)",
+    "calls": 25485,
+    "own_s": 3.121,
+    "cum_s": 3.121
+   },
+   {
+    "function": "_arraysetops_impl.py:958(isin)",
+    "calls": 12800,
+    "own_s": 0.099,
+    "cum_s": 2.675
+   },
+   {
+    "function": "shape_base.py:378(stack)",
+    "calls": 150,
+    "own_s": 0.688,
+    "cum_s": 0.698
+   },
+   {
+    "function": "loader.py:269(locate)",
+    "calls": 25475,
+    "own_s": 0.083,
+    "cum_s": 0.16
+   },
+   {
+    "function": "loader.py:54(is_doc_start)",
+    "calls": 12685,
+    "own_s": 0.047,
+    "cum_s": 0.155
+   },
+   {
+    "function": "loader.py:258(_epoch_layout)",
+    "calls": 25475,
+    "own_s": 0.032,
+    "cum_s": 0.033
+   },
+   {
+    "function": "loader.py:275(_stream_row)",
+    "calls": 25475,
+    "own_s": 0.021,
+    "cum_s": 0.021
+   },
+   {
+    "function": "__init__.py:183(dumps)",
+    "calls": 50,
+    "own_s": 0.0,
+    "cum_s": 0.018
+   },
+   {
+    "function": "loader.py:198(_goto)",
+    "calls": 200,
+    "own_s": 0.001,
+    "cum_s": 0.014
+   },
+   {
+    "function": "loader.py:220(counts)",
+    "calls": 50,
+    "own_s": 0.0,
+    "cum_s": 0.014
+   },
+   {
+    "function": "loader.py:161(_step)",
+    "calls": 50,
+    "own_s": 0.006,
+    "cum_s": 0.013
+   }
+  ]
+ },
+ "seek": [
+  {
+   "n": 0,
+   "setup": {
+    "read_manifest_s": 0.029,
+    "construct_s": 0.001
+   },
+   "share_walk_s": 0.0,
+   "share_walk_repeat_s": [
+    0.0,
+    0.0
+   ],
+   "row_build_s": 0.232,
+   "hash": "4ea6fbe741ca2684e3d38567c130e44626571e474a19d6623d1409611fba4179"
+  },
+  {
+   "n": 1000,
+   "setup": {
+    "read_manifest_s": 0.02,
+    "construct_s": 0.001
+   },
+   "share_walk_s": 0.039,
+   "share_walk_repeat_s": [
+    0.037,
+    0.034
+   ],
+   "row_build_s": 0.127,
+   "hash": "bbe776057e1d9aa32e274c9607a903e1d15ac7c08f7946e0159792bbf48b1c9d"
+  },
+  {
+   "n": 10000,
+   "setup": {
+    "read_manifest_s": 0.021,
+    "construct_s": 0.001
+   },
+   "share_walk_s": 0.368,
+   "share_walk_repeat_s": [
+    0.629,
+    0.507
+   ],
+   "row_build_s": 0.203,
+   "hash": "1ff66d5bc300068a3bed26670535eae831fed150915725fbb8b082b28da0f424"
+  },
+  {
+   "n": 100000,
+   "setup": {
+    "read_manifest_s": 0.046,
+    "construct_s": 0.002
+   },
+   "share_walk_s": 5.443,
+   "share_walk_repeat_s": [
+    6.139,
+    6.68
+   ],
+   "row_build_s": 0.162,
+   "hash": "3c24b708297850b36611c139ad88fd7db7372a7a46493e6edd8e6180601a2616"
+  }
+ ],
+ "resume_save": {
+  "n": 20000,
+  "walk_and_batch_s": 1.116,
+  "state_dict_ms": 171.4,
+  "state_bytes": 5983,
+  "hash": "3a978af298e6c5dad72445d2a7df39dac9a6b2fd85a3f23777d5f6cef44c1f02"
+ },
+ "resume": [
+  {
+   "mode": "share",
+   "setup": {
+    "read_manifest_s": 0.03,
+    "construct_s": 0.002
+   },
+   "load_state_dict_ms": 0.04,
+   "first_next_s": 0.133,
+   "hash": "3a978af298e6c5dad72445d2a7df39dac9a6b2fd85a3f23777d5f6cef44c1f02"
+  },
+  {
+   "mode": "no_share",
+   "setup": {
+    "read_manifest_s": 0.019,
+    "construct_s": 0.001
+   },
+   "load_state_dict_ms": 0.01,
+   "first_next_s": 0.807,
+   "hash": "3a978af298e6c5dad72445d2a7df39dac9a6b2fd85a3f23777d5f6cef44c1f02"
+  },
+  {
+   "mode": "check_repeats_after_load",
+   "setup": {
+    "read_manifest_s": 0.021,
+    "construct_s": 0.001
+   },
+   "load_state_dict_ms": 0.03,
+   "check_repeats_s": 0.841,
+   "first_next_s": 1.34,
+   "hash": "3a978af298e6c5dad72445d2a7df39dac9a6b2fd85a3f23777d5f6cef44c1f02"
+  },
+  {
+   "mode": "prefetch",
+   "setup": {
+    "read_manifest_s": 0.032,
+    "construct_s": 0.002
+   },
+   "load_state_dict_ms": 0.06,
+   "first_next_s": 0.136,
+   "hash": "3a978af298e6c5dad72445d2a7df39dac9a6b2fd85a3f23777d5f6cef44c1f02"
+  }
+ ],
+ "resume_all_hashes_equal_uninterrupted": true,
+ "total_wall_s": 99.3
+}
+PROFILE_LOADER_DONE

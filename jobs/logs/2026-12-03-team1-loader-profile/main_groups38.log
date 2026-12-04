@@ -1,0 +1,130 @@
+{
+ "workload": {
+  "B": 256,
+  "T": 4096,
+  "extra": 4,
+  "groups": 38,
+  "shards": 38,
+  "tokens_per_shard": 2000000,
+  "skip_frac": 0.01,
+  "world_for_rank_runs": 8,
+  "seq_batches": 200
+ },
+ "versions": {
+  "python": "3.12.7",
+  "numpy": "2.4.3"
+ },
+ "hardware": "one laptop CPU, 2 cores / 4 threads, no GPU",
+ "write_shards_s": 0.6,
+ "seek": [
+  {
+   "n": 0,
+   "setup": {
+    "read_manifest_s": 0.72,
+    "construct_s": 0.023
+   },
+   "share_walk_s": 0.0,
+   "share_walk_repeat_s": [
+    0.001,
+    0.0
+   ],
+   "row_build_s": 0.142,
+   "hash": "fd2d35d173f9e0e886b07fbe9a60bb2fcd0afb0ec3b8b5bf20ec5b92541c35c0"
+  },
+  {
+   "n": 1000,
+   "setup": {
+    "read_manifest_s": 0.065,
+    "construct_s": 0.003
+   },
+   "share_walk_s": 0.215,
+   "share_walk_repeat_s": [
+    0.212,
+    0.235
+   ],
+   "row_build_s": 0.203,
+   "hash": "90af08094b439f4aed40d2666ea4b8e5291e8802c33581c35f85a0a08ea11950"
+  },
+  {
+   "n": 10000,
+   "setup": {
+    "read_manifest_s": 0.049,
+    "construct_s": 0.002
+   },
+   "share_walk_s": 1.835,
+   "share_walk_repeat_s": [
+    3.934,
+    4.017
+   ],
+   "row_build_s": 0.186,
+   "hash": "875405fc2e91f8f6431bd6ce6b89abff052d16e066915730f40149909d3dc970"
+  },
+  {
+   "n": 100000,
+   "setup": {
+    "read_manifest_s": 0.048,
+    "construct_s": 0.003
+   },
+   "share_walk_s": 32.057,
+   "share_walk_repeat_s": [
+    39.847,
+    39.773
+   ],
+   "row_build_s": 0.312,
+   "hash": "903e71fbc40c0d6ae3d4134eef69566ecb306bbe34fd0d5d3a30bb7f387d948c"
+  }
+ ],
+ "resume_save": {
+  "n": 20000,
+  "walk_and_batch_s": 7.836,
+  "state_dict_ms": 1405.7,
+  "state_bytes": 10861,
+  "hash": "b69fce7f0da5e7374306f02c45905b5b2d1ccdb0c789bd66002a02179d50463f"
+ },
+ "resume": [
+  {
+   "mode": "share",
+   "setup": {
+    "read_manifest_s": 0.058,
+    "construct_s": 0.003
+   },
+   "load_state_dict_ms": 0.1,
+   "first_next_s": 0.219,
+   "hash": "b69fce7f0da5e7374306f02c45905b5b2d1ccdb0c789bd66002a02179d50463f"
+  },
+  {
+   "mode": "no_share",
+   "setup": {
+    "read_manifest_s": 0.064,
+    "construct_s": 0.002
+   },
+   "load_state_dict_ms": 0.01,
+   "first_next_s": 5.081,
+   "hash": "b69fce7f0da5e7374306f02c45905b5b2d1ccdb0c789bd66002a02179d50463f"
+  },
+  {
+   "mode": "check_repeats_after_load",
+   "setup": {
+    "read_manifest_s": 0.086,
+    "construct_s": 0.004
+   },
+   "load_state_dict_ms": 0.27,
+   "check_repeats_s": 4.107,
+   "first_next_s": 7.298,
+   "hash": "b69fce7f0da5e7374306f02c45905b5b2d1ccdb0c789bd66002a02179d50463f"
+  },
+  {
+   "mode": "prefetch",
+   "setup": {
+    "read_manifest_s": 0.062,
+    "construct_s": 0.003
+   },
+   "load_state_dict_ms": 0.12,
+   "first_next_s": 0.182,
+   "hash": "b69fce7f0da5e7374306f02c45905b5b2d1ccdb0c789bd66002a02179d50463f"
+  }
+ ],
+ "resume_all_hashes_equal_uninterrupted": true,
+ "total_wall_s": 158.2
+}
+PROFILE_LOADER_DONE

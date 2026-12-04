@@ -1,0 +1,72 @@
+{
+ "workload": {
+  "B": 256,
+  "T": 4096,
+  "extra": 4,
+  "groups": 6,
+  "shards": 24,
+  "tokens_per_shard": 2000000,
+  "skip_frac": 0.01,
+  "world_for_rank_runs": 8,
+  "seq_batches": 200
+ },
+ "versions": {
+  "python": "3.12.7",
+  "numpy": "2.4.3"
+ },
+ "hardware": "one laptop CPU, 2 cores / 4 threads, no GPU",
+ "write_shards_s": 0.4,
+ "resume_save": {
+  "n": 20000,
+  "walk_and_batch_s": 1.162,
+  "state_dict_ms": 128.8,
+  "state_bytes": 5983,
+  "hash": "3a978af298e6c5dad72445d2a7df39dac9a6b2fd85a3f23777d5f6cef44c1f02"
+ },
+ "resume": [
+  {
+   "mode": "share",
+   "setup": {
+    "read_manifest_s": 0.044,
+    "construct_s": 0.001
+   },
+   "load_state_dict_ms": 0.04,
+   "first_next_s": 0.164,
+   "hash": "3a978af298e6c5dad72445d2a7df39dac9a6b2fd85a3f23777d5f6cef44c1f02"
+  },
+  {
+   "mode": "no_share",
+   "setup": {
+    "read_manifest_s": 0.083,
+    "construct_s": 0.001
+   },
+   "load_state_dict_ms": 0.01,
+   "first_next_s": 2.536,
+   "hash": "3a978af298e6c5dad72445d2a7df39dac9a6b2fd85a3f23777d5f6cef44c1f02"
+  },
+  {
+   "mode": "check_repeats_after_load",
+   "setup": {
+    "read_manifest_s": 0.047,
+    "construct_s": 0.002
+   },
+   "load_state_dict_ms": 0.04,
+   "check_repeats_s": 1.625,
+   "first_next_s": 0.175,
+   "hash": "3a978af298e6c5dad72445d2a7df39dac9a6b2fd85a3f23777d5f6cef44c1f02"
+  },
+  {
+   "mode": "prefetch",
+   "setup": {
+    "read_manifest_s": 0.062,
+    "construct_s": 0.002
+   },
+   "load_state_dict_ms": 0.04,
+   "first_next_s": 0.264,
+   "hash": "3a978af298e6c5dad72445d2a7df39dac9a6b2fd85a3f23777d5f6cef44c1f02"
+  }
+ ],
+ "resume_all_hashes_equal_uninterrupted": true,
+ "total_wall_s": 12.1
+}
+PROFILE_LOADER_DONE

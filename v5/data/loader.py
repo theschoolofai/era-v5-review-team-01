@@ -205,8 +205,13 @@ class V5Loader:
             return
         if self._cur["i"] > n:                                          # went backwards past the window: restart from the nearest snapshot
             k = max(i for i in self._snaps if i <= max(0, n - 1))
+            r = getattr(self, "_restored", None)                        # Team 1 review: (n0, counts of batch n0-1) from load_state_dict; restart there, not from 0
+            if r is not None and k < r[0] <= n:
+                k = r[0]
             self._cur = {"i": self._snaps[k]["i"], "bacc": dict(self._snaps[k]["bacc"]), "gacc": dict(self._snaps[k]["gacc"]), "cum": dict(self._snaps[k]["cum"])}
             self._win = {}
+            if r is not None and k == r[0] and k > 0:                   # batch n0-1's counts are not in the snapshot: put them back for prev_slot
+                self._win[k - 1] = (dict(r[1]), {g: self._cur["cum"][g] - r[1][g] for g in self.groups})
         while self._cur["i"] <= n:
             i = self._cur["i"]
             before = dict(self._cur["cum"])
@@ -244,6 +249,7 @@ class V5Loader:
         self._cur = {"i": n, "bacc": dict(sh["bacc"]), "gacc": dict(sh["gacc"]), "cum": dict(sh["cum"])}
         self._snaps[n] = {"i": n, "bacc": dict(sh["bacc"]), "gacc": dict(sh["gacc"]), "cum": dict(sh["cum"])}
         self._win = {}
+        self._restored = (n, dict(sh["last"])) if n > 0 else None     # Team 1 review: _goto restarts here after a walk past n (check_repeats), not from 0
         if n > 0:      # counts of batch n-1 are needed for prev_slot: stored in the snapshot
             self._win[n - 1] = (dict(sh["last"]), {g: sh["cum"][g] - sh["last"][g] for g in self.groups})
 

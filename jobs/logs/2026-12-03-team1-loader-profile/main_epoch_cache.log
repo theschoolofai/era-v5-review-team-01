@@ -1,0 +1,48 @@
+[
+ {
+  "groups": 6,
+  "shards": 1200,
+  "first_wrap_batch": 40,
+  "before_wrap": {
+   "batches": [
+    1,
+    51
+   ],
+   "permutations_per_batch": 0.0,
+   "ms_per_batch": 23.87,
+   "cache_keys_at_end": 7
+  },
+  "after_wrap": {
+   "batches": [
+    440,
+    490
+   ],
+   "permutations_per_batch": 0.1,
+   "ms_per_batch": 14.75,
+   "cache_keys_at_end": 17
+  }
+ },
+ {
+  "groups": 38,
+  "shards": 7600,
+  "first_wrap_batch": 775,
+  "before_wrap": {
+   "batches": [
+    715,
+    765
+   ],
+   "permutations_per_batch": 0.0,
+   "ms_per_batch": 21.59,
+   "cache_keys_at_end": 38
+  },
+  "after_wrap": {
+   "batches": [
+    1175,
+    1225
+   ],
+   "permutations_per_batch": 0.5,
+   "ms_per_batch": 17.67,
+   "cache_keys_at_end": 38
+  }
+ }
+]
